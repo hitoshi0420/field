@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini 农场 V2</title>
+    <link rel="stylesheet" href="./assets/css/game.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="status">
+      <div class="badge" id="gold">金币: 0</div>
+      <div class="badge" id="plantCost">播种成本: -</div>
+      <div class="badge" id="selected">当前作物: -</div>
+      <div class="badge" id="tool">工具: 自动</div>
+      <div class="badge" id="level">等级: Lv1</div>
+      <div class="badge" id="exp">经验: 0/100</div>
+      <div class="badge badge-accent" id="dayInfo">第 1 天 · 晴朗</div>
+      <div class="badge badge-good" id="streak">丰收连击: x1</div>
+    </div>
+
+    <div class="topbar">
+      <div class="panel">
+        <div class="panel-title">1. 选择作物（键位 1-5）</div>
+        <div class="row">
+          <button class="btn-light" id="crop-carrot">胡萝卜 [1]</button>
+          <button class="btn-light" id="crop-tomato">番茄 [2]</button>
+          <button class="btn-light" id="crop-corn">玉米 [3]</button>
+          <button class="btn-light" id="crop-cabbage">卷心菜 [4]</button>
+          <button class="btn-light" id="crop-strawberry">草莓 [5]</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">2. 快捷操作（键位 Q/Z/X/C/V/B）</div>
+        <div class="row">
+          <button class="btn-light" id="toggleShovel">铲子模式 [Q]：关</button>
+          <button class="btn-light" id="bulkPlant">一键种植 [Z]</button>
+          <button class="btn-light" id="bulkWater">一键浇水 [X]</button>
+          <button class="btn-light" id="bulkFertilize">一键施肥 [C]</button>
+          <button class="btn-light" id="bulkShovel">一键铲除 [V]</button>
+          <button class="btn-primary" id="bulkHarvest">一键收获 [B]</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">3. 农场升级（键位 U/M/N/R）</div>
+        <div class="row">
+          <button class="btn-primary" id="levelUp">升级农场 [U]</button>
+          <button class="btn-light" id="toggleMusic">音乐 [M]：开</button>
+          <button class="btn-light" id="toggleSfx">音效 [N]：开</button>
+          <button class="btn-danger" id="resetSave">重置存档 [R]</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="farm" id="farm"></div>
+    <div class="crosshair" id="crosshair" aria-hidden="true"></div>
+    <div class="focus-tip" id="focusTip">向前看以选中地块或物体</div>
+    <div class="sleep-overlay" id="sleepOverlay">休息中...</div>
+    <div class="toast-stack" id="toastStack"></div>
+    <div class="farm-help">第一人称：点击场景锁定鼠标，`W/A/S/D` 移动，`空格`跳跃，鼠标移动视角，`E/左键`交互地块；`1-5`切作物；`Q`铲子模式；`Z/X/C/V/B` 一键种植/浇水/施肥/铲除/收获；`U`升级农场，`M`音乐，`N`音效，`R`重置存档。进入房屋后对准床按 `E` 可睡觉，睡觉会推进新的一天并刷新天气与委托。</div>
+
+    <div class="hint" id="hintPanel">
+      <div class="panel-title">农场情报</div>
+      <div id="weatherEffect">今日天气：晴朗，作物正常生长。</div>
+      <div id="economyInfo">自动操作：空地播种，生长中先浇水再施肥，成熟后收获。</div>
+      <div id="bonusInfo">连击收获可获得额外金币与经验奖励。</div>
+    </div>
+
+    <div class="tasks" id="tasks"></div>
+  </div>
+
+    <script src="./assets/js/game-core.js"></script>
+  <script src="./assets/js/game-world.js"></script>
+  <script src="./assets/js/game-play.js"></script>
+</body>
+</html>
